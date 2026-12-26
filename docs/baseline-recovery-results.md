@@ -53,7 +53,9 @@ The complete implementation diff was reviewed after validation. Gameplay rule an
 
 ## Git delivery
 
-A local baseline commit was created on `redwood-update`. The push attempt could not authenticate because this environment's Git HTTPS transport has no interactive credential source. A read-only GitHub API check also confirmed that the local commit is not present on GitHub. The branch still needs an authenticated push.
+A local baseline commit was created on `redwood-update`. Its first push attempt over HTTPS could not authenticate because this environment's Git transport has no interactive credential source. Comparing working projects identified the cause: this repository used an HTTPS `origin`, while the working Ultimate Window Engineer Tool and Candle Calculator projects use SSH. Shopbook has no Git remote in the accessible checkout.
+
+The repository-local `origin` was changed to `git@github.com:JvSlice/Revenge-Of-The-Wookiee.git`, matching the working SSH setup. The existing SSH key authenticated to GitHub as `JvSlice`; no credential contents were displayed, and no global or other-project settings were changed. The two outstanding commits were pushed as a fast-forward. Final local `HEAD` and remote `redwood-update` both resolved to `60e9066b81043fecb378bd7132d4d4dd4b4184e0`, and the worktree was clean.
 
 ## Acceptance summary
 
