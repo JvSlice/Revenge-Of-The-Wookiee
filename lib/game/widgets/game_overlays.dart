@@ -61,6 +61,7 @@ class GameHud extends StatelessWidget {
         children: [
           Positioned(
             left: 14,
+            right: 82,
             top: 12,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +83,10 @@ class GameHud extends StatelessWidget {
                     _pill('Wave: $currentWave'),
                     _pill('Score: $score'),
                     _pill('Health: $health'),
-                    _pill(difficultyLabel),
+                    _pill(
+                      difficultyLabel,
+                      key: const ValueKey('hud-difficulty'),
+                    ),
                   ],
                 ),
               ],
@@ -92,6 +96,7 @@ class GameHud extends StatelessWidget {
             right: 18,
             top: 18,
             child: Container(
+              key: const ValueKey('hud-pause'),
               width: 48,
               height: 48,
               decoration: BoxDecoration(
@@ -150,8 +155,9 @@ class GameHud extends StatelessWidget {
     );
   }
 
-  Widget _pill(String text) {
+  Widget _pill(String text, {Key? key}) {
     return Container(
+      key: key,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       decoration: BoxDecoration(
         color: Colors.black.withValues(alpha: 0.32),
@@ -221,83 +227,100 @@ class GameMenuOverlay extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: Colors.black.withValues(alpha: 0.72),
-      child: Center(
-        child: Container(
-          width: 360,
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: const Color(0xFF11161B),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: GameConfig.accent.withValues(alpha: 0.48),
-            ),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'Wookiee revenge',
-                style: TextStyle(
-                  color: GameConfig.accent,
-                  fontSize: 30,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.5,
+      child: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final cardWidth =
+                (constraints.maxWidth - 32).clamp(0.0, 360.0).toDouble();
+            return Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: cardWidth,
+                  maxHeight: constraints.maxHeight,
                 ),
-              ),
-              const SizedBox(height: 14),
-              const Text(
-                'Retro forest corridor shooter.\nNow with 10 waves, bosses, and enemy projectiles.',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 18),
-              const Text(
-                'Left stick: move\nRight stick: aim up/down + left/right\nFire button: shoot\nPause button: top right',
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 20),
-              GameDifficultyButton(
-                mode: DifficultyMode.easy,
-                selectedDifficulty: selectedDifficulty,
-                title: 'Easy',
-                subtitle: '5 health • no enemy projectiles',
-                onSelected: onDifficultySelected,
-              ),
-              GameDifficultyButton(
-                mode: DifficultyMode.medium,
-                selectedDifficulty: selectedDifficulty,
-                title: 'Medium',
-                subtitle: 'Current default balance',
-                onSelected: onDifficultySelected,
-              ),
-              GameDifficultyButton(
-                mode: DifficultyMode.hard,
-                selectedDifficulty: selectedDifficulty,
-                title: 'Hard',
-                subtitle: '1 health • enemy projectiles • bosses gain +wave health',
-                onSelected: onDifficultySelected,
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: onStartGame,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 12),
-                    child: Text('START GAME'),
+                child: Container(
+                  width: cardWidth,
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF11161B),
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: GameConfig.accent.withValues(alpha: 0.48),
+                    ),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Wookiee revenge',
+                          style: TextStyle(
+                            color: GameConfig.accent,
+                            fontSize: 30,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        const Text(
+                          'Retro forest corridor shooter.\nNow with 10 waves, bosses, and enemy projectiles.',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 18),
+                        const Text(
+                          'Left stick: move\nRight stick: aim up/down + left/right\nFire button: shoot\nPause button: top right',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 20),
+                        GameDifficultyButton(
+                          mode: DifficultyMode.easy,
+                          selectedDifficulty: selectedDifficulty,
+                          title: 'Easy',
+                          subtitle: '5 health • no enemy projectiles',
+                          onSelected: onDifficultySelected,
+                        ),
+                        GameDifficultyButton(
+                          mode: DifficultyMode.medium,
+                          selectedDifficulty: selectedDifficulty,
+                          title: 'Medium',
+                          subtitle: 'Current default balance',
+                          onSelected: onDifficultySelected,
+                        ),
+                        GameDifficultyButton(
+                          mode: DifficultyMode.hard,
+                          selectedDifficulty: selectedDifficulty,
+                          title: 'Hard',
+                          subtitle:
+                              '1 health • enemy projectiles • bosses gain +wave health',
+                          onSelected: onDifficultySelected,
+                        ),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          child: ElevatedButton(
+                            onPressed: onStartGame,
+                            child: const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12),
+                              child: Text('START GAME'),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 18),
+                        Text(
+                          appVersion,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.65),
+                            fontSize: 12,
+                            letterSpacing: 1.0,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-              const SizedBox(height: 18),
-              Text(
-                appVersion,
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.65),
-                  fontSize: 12,
-                  letterSpacing: 1.0,
-                ),
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

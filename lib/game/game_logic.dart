@@ -15,6 +15,9 @@ extension _GamePageLogic on _GamePageState {
     }
 
     if (mounted) {
+      // This part extension is compiled with _GamePageState; keep the current
+      // notification and acknowledge the analyzer's extension boundary.
+      // ignore: invalid_use_of_protected_member
       setState(() {});
     }
   }
@@ -36,6 +39,7 @@ extension _GamePageLogic on _GamePageState {
   bool get _hardModeBossBonus => selectedDifficulty == DifficultyMode.hard;
 
   void _startGame() {
+    // ignore: invalid_use_of_protected_member
     setState(() {
       state = GameState.playing;
       score = 0;
@@ -73,6 +77,7 @@ extension _GamePageLogic on _GamePageState {
   }
 
   void _togglePause() {
+    // ignore: invalid_use_of_protected_member
     setState(() {
       if (state == GameState.playing) {
         state = GameState.paused;
@@ -87,6 +92,7 @@ extension _GamePageLogic on _GamePageState {
   }
 
   void _quitToMenu() {
+    // ignore: invalid_use_of_protected_member
     setState(() {
       state = GameState.menu;
       moveStick.stop();
